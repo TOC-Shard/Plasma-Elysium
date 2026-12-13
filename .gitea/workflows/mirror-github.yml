@@ -21,7 +21,7 @@ jobs:
       # The TOC product values are no longer part of the repository: the root
       # CMakeLists.txt carries the upstream (H-uru/Plasma) defaults and this
       # fork's values come from ProductIdentity.local.cmake (untracked; CI
-      # writes it from the secret PRODUCT_IDENTITY). The only thing left to
+      # writes it from the variable PRODUCT_IDENTITY). The only thing left to
       # do here is to refuse to publish if TOC values ever show up again.
       - name: Check the product values and drop the CI config
         run: |

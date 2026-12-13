@@ -39,9 +39,9 @@ jobs:
 
       - name: Product identity
         env:
-          PRODUCT_IDENTITY: ${{ secrets.PRODUCT_IDENTITY }}
+          PRODUCT_IDENTITY: ${{ vars.PRODUCT_IDENTITY }}
         run: |
-          [ -n "$PRODUCT_IDENTITY" ] || { echo "Secret PRODUCT_IDENTITY is not set" >&2; exit 1; }
+          [ -n "$PRODUCT_IDENTITY" ] || { echo "Variable PRODUCT_IDENTITY is not set" >&2; exit 1; }
           printf '%s\n' "$PRODUCT_IDENTITY" > ProductIdentity.local.cmake
 
       - name: Configure
@@ -107,9 +107,9 @@ jobs:
       # (builds #70 and later).
       - name: Product identity
         env:
-          PRODUCT_IDENTITY: ${{ secrets.PRODUCT_IDENTITY }}
+          PRODUCT_IDENTITY: ${{ vars.PRODUCT_IDENTITY }}
         run: |
-          [ -n "$PRODUCT_IDENTITY" ] || { echo "Secret PRODUCT_IDENTITY is not set" >&2; exit 1; }
+          [ -n "$PRODUCT_IDENTITY" ] || { echo "Variable PRODUCT_IDENTITY is not set" >&2; exit 1; }
           printf '%s\n' "$PRODUCT_IDENTITY" > ProductIdentity.local.cmake
 
       # CMake runs "metal --version" with a 10 s timeout and then reports
@@ -230,9 +230,9 @@ jobs:
 
       - name: Product identity
         env:
-          PRODUCT_IDENTITY: ${{ secrets.PRODUCT_IDENTITY }}
+          PRODUCT_IDENTITY: ${{ vars.PRODUCT_IDENTITY }}
         run: |
-          if ([string]::IsNullOrEmpty($env:PRODUCT_IDENTITY)) { Write-Error "Secret PRODUCT_IDENTITY is not set"; exit 1 }
+          if ([string]::IsNullOrEmpty($env:PRODUCT_IDENTITY)) { Write-Error "Variable PRODUCT_IDENTITY is not set"; exit 1 }
           Set-Content -Path ProductIdentity.local.cmake -Value $env:PRODUCT_IDENTITY -Encoding ascii
         shell: powershell
 
