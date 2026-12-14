@@ -41,6 +41,8 @@ include(VcpkgToolchain)
 project(Plasma)
 
 # Set up Product Identification parameters
+# A fork can override the defaults below with an untracked local file.
+include("${CMAKE_CURRENT_SOURCE_DIR}/ProductIdentity.local.cmake" OPTIONAL)
 set(PRODUCT_BRANCH_ID   "1"         CACHE STRING "Branch ID")
 set(PRODUCT_BUILD_ID    "918"       CACHE STRING "Build ID")
 set(PRODUCT_BUILD_TYPE  "50"        CACHE STRING "Build Type")
